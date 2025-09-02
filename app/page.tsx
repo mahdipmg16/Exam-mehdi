@@ -1,22 +1,15 @@
-import { GetAllUsers } from "@/actions/user"
-import Link from "next/link";
+import LoginForm from "@/components/users/login/LoginForm"
 
-async function HomePage() {
-  const users = await GetAllUsers();
+function LoginPage() {
 
+    return (
+        
+        <div className="w-85 my-12 mx-auto bg-blue-600 rounded-xl p-2 ">
+            <LoginForm />
+        </div>
 
-  return (
+    )
 
-    <div className="text-center">
-      <h1 className="text-center text-4xl font-bold mt-1.5">
-        hi homepage
-      </h1>
-
-      <Link href={`/admin/users`} className="mt-50 text-2xl font-bold bg-green-500 py-1.5 px-4 rounded-lg cursor-pointer hover:bg-green-600 transition inline-block">Users List</Link>
-
-    </div>
-
-  )
 }
 
-export default HomePage
+export default LoginPage

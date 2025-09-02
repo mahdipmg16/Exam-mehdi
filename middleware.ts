@@ -13,7 +13,7 @@ export default async function middleware(request: NextRequest) {
 
     if (isProtectedRoute && !tokenCookie) {
 
-        return NextResponse.redirect(new URL('/login', request.url));
+        return NextResponse.redirect(new URL('/', request.url));
     }
 
 
@@ -32,7 +32,7 @@ export default async function middleware(request: NextRequest) {
             const { payload } = await jose.jwtVerify(tokenCookie, encodedSecret)
         }   catch (error) {
                 console.error('JWT verification failed', error);
-                const response = NextResponse.redirect(new URL('/login', request.url));
+                const response = NextResponse.redirect(new URL('/', request.url));
                 response.cookies.delete('token');
                 return response;
         }

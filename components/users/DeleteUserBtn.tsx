@@ -26,7 +26,7 @@ function DeleteUserBtn({ userId }: DeleteUserBtnProps) {
     return (
         <button
             onClick={handelDelete}
-            className="px-2.5 text-white bg-red-500 my-1.5 rounded-lg cursor-pointer"
+            className="px-2.5 bg-red-500 my-1.5 rounded-lg cursor-pointer"
         >
             Delete
         </button>

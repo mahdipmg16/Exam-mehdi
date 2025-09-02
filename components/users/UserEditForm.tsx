@@ -13,12 +13,12 @@ type UserEditFormProps = {
 
 
 function UserEditForm({ currentUser }: UserEditFormProps) {
-    const [ferstname, setFirstName] = useState(currentUser?.ferstname || "")
+    const [firstname, setFirstName] = useState(currentUser?.firstname || "")
     const [lastname, setLastName] = useState(currentUser?.lastname || "")
     const [mobile, setMobile] = useState(currentUser?.mobile || "")
 
     async function handelUpdate() {
-        const data = { ferstname, lastname, mobile }
+        const data = { firstname, lastname, mobile }
         const response = await UpdateUserById(currentUser?.id as string, data);
 
         if (!response) {
@@ -31,15 +31,16 @@ function UserEditForm({ currentUser }: UserEditFormProps) {
     }
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-blue-200 p-4 rounded-lg ">
+            <h1 className="font-bold text-xl text-center col-start-1 col-end-3 ">update user </h1>
             <div>
                 <label htmlFor="fertsname">first name</label>
                 <input
                     className="w-full border rounded-lg py-1.5 px-3"
                     type="text"
-                    id="ferstname"
+                    id="firstname"
                     onChange={(txet) => setFirstName(txet.target.value)}
-                    value={ferstname}
+                    value={firstname}
                 />
             </div>
 
@@ -68,7 +69,7 @@ function UserEditForm({ currentUser }: UserEditFormProps) {
 
             <div className="col-start-1 col-end-3">
                 <button
-                    className="bg-green-500 text-white rounded-lg py-1.5 px-3 cursor-pointer"
+                    className="bg-blue-600 text-white rounded-lg py-1.5 px-3 cursor-pointer hover:bg-blue-800 transition"
                     onClick={handelUpdate}
                 >Save</button>
             </div>

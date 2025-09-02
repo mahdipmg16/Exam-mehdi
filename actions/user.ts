@@ -22,7 +22,7 @@ export async function GetUsersById(id: string) {
 }
 
 type TUserUpdate = {
-  ferstname?: string | null
+  firstname?: string | null
   lastname?: string | null
   mobile?: string
 }
@@ -48,7 +48,7 @@ export async function UpdateUserById(id: string, data: TUserUpdate) {
 }
 
 type TUserCreate = {
-  ferstname: string | null;
+  firstname: string | null;
   lastname: string | null;
   mobile: string;
 };

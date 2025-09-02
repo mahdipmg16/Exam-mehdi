@@ -32,28 +32,29 @@ function LoginForm() {
         }
 
 
-       await CreateCookie(response.code);
+        await CreateCookie(response.code);
 
-       location.href = "/admin/users"
+        location.href = "/admin"
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 bg-blue-100 p-3 rounded-lg">
             <div className="flex flex-col">
 
                 <label htmlFor="">Mobile</label>
-                <input type="text" id="mobile" onChange={(txet) => setmobile(txet.target.value)} className="border py-1.5 px px-3 rounded-lg" />
+                <input type="text" id="mobile" onChange={(txet) => setmobile(txet.target.value)} className="border py-1.5 px px-3 rounded-lg bg-blue-100" />
 
             </div>
             <div className="flex flex-col">
                 <label htmlFor="">Password</label>
-                <input type="password" id="password" onChange={(txet) => setpassword(txet.target.value)} className="border py-1.5 px px-3 rounded-lg" />
+                <input type="text" id="password" onChange={(txet) => setpassword(txet.target.value)} className="border py-1.5 px px-3 rounded-lg bg-blue-100" />
             </div>
+            <div className="text-center">
+                <button onClick={handelLogin} className="bg-blue-600 py-2 px-4 rounded-lg text-center cursor-pointer w-33 transition hover:bg-blue-800 text-white ">
 
-            <button onClick={handelLogin} className="bg-green-600 py-2 px-4 rounded-lg text-center cursor-pointer w-full transition hover:bg-green-800">
-
-                login
-            </button>
+                    login
+                </button>
+            </div>
         </div>
     )
 }

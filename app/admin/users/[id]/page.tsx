@@ -13,10 +13,12 @@ async function EditUsersPage({ params }: IParams) {
 
 
     return (
-        <div className="bg-neutral-200 rounded-xl shadow-lg max-w-[600px] mx-auto my-12 p-5">
-            <h1 className="font-bold text-xl text-center">update this user </h1>
-           <UserEditForm currentUser={user} />
-        </div>
+        
+            <div className="bg-blue-600 rounded-xl shadow-lg max-w-[600px] mx-auto my-12 p-4">
+                
+                <UserEditForm currentUser={user} />
+            </div>
+
 
     )
 }
